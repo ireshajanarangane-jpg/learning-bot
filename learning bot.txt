@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Learning Bot</title>
+<style>
+body {
+  font-family: Arial;
+  background:#eef2f7;
+}
+.chat {
+  width:360px;
+  margin:40px auto;
+  background:#fff;
+  padding:15px;
+  border-radius:12px;
+}
+.msg { margin:8px 0; }
+.user { color:#0066cc; }
+.bot { color:#2e7d32; }
+input {
+  width:100%;
+  padding:8px;
+  margin-top:8px;
+}
+button {
+  width:100%;
+  padding:8px;
+  margin-top:5px;
+}
+</style>
+</head>
+
+<body>
+<div class="chat">
+  <h3>?? Learning Bot</h3>
+  <div id="chat"></div>
+  <input id="input" placeholder="Ask a question..." />
+  <button onclick="send()">Send</button>
+</div>
+
+<script>
+const knowledge = [
+  { q:["html","what is html","html kiyanne"], 
+    a:"HTML is used to structure web pages." },
+
+  { q:["css","what is css"], 
+    a:"CSS is used to style web pages." },
+
+  { q:["javascript","js","what is javascript"], 
+    a:"JavaScript makes websites interactive." },
+
+  { q:["variable","what is variable"], 
+    a:"A variable stores data in programming." },
+
+  { q:["loop","what is loop"], 
+    a:"A loop repeats code until a condition is met." },
+
+  { q:["ai","what is ai"], 
+    a:"AI means Artificial Intelligence." }
+];
+
+function send(){
+  const input = document.getElementById("input");
+  const text = input.value.toLowerCase();
+  const chat = document.getElementById("chat");
+
+  if(text==="") return;
+
+  chat.innerHTML += `<div class="msg user">You: ${text}</div>`;
+
+  let reply = "Sorry, I don't know that yet.";
+
+  for(let item of knowledge){
+    for(let key of item.q){
+      if(text.includes(key)){
+        reply = item.a;
+        break;
+      }
+    }
+  }
+
+  chat.innerHTML += `<div class="msg bot">Bot: ${reply}</div>`;
+  input.value = "";
+}
+</script>
+</body>
+</html>
